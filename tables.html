@@ -4,38 +4,38 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Укыту карточкалары / Учебные карточки</title>
 <style>
-:root{--ink:#143c32;--green:#18574a;--soft:#eef6f1;--gold:#b79a4c;--line:#d3e1d7}
+:root{--ink:#1a3036;--green:#21454e;--soft:#eff4f5;--gold:#b79a4c;--line:#d4dfe0}
 *{box-sizing:border-box}body{margin:0;background:#f7f6f0;color:var(--ink);font:17px/1.5 Arial,sans-serif}
-header{background:linear-gradient(135deg,#0e4238,#216f60);color:#fff;padding:20px 16px 24px}
-.wrap{max-width:1000px;margin:auto}h1{font:700 clamp(29px,6vw,44px)/1.1 Georgia,serif;margin:8px 0}header p{margin:0;color:#e0efe7}
+header{background:linear-gradient(135deg,#15333b,#2c5864);color:#fff;padding:20px 16px 24px}
+.wrap{max-width:1000px;margin:auto}h1{font:700 clamp(29px,6vw,44px)/1.1 Georgia,serif;margin:8px 0}header p{margin:0;color:#e2eced}
 main{padding:18px 14px 50px}.controls{display:flex;flex-wrap:wrap;gap:9px;margin:8px 0 20px}
-button{border:1px solid #b8cfc3;border-radius:10px;background:#fff;color:var(--ink);font:700 16px Arial;padding:10px 14px;cursor:pointer}
+button{border:1px solid #bbcbcc;border-radius:10px;background:#fff;color:var(--ink);font:700 16px Arial;padding:10px 14px;cursor:pointer}
 button[aria-pressed=true]{background:#e5c97d;border-color:#b99c54}
-.back{display:inline-block;margin-bottom:8px;color:#15574a;font-weight:700;text-decoration:none}.back:hover,.back:focus{text-decoration:underline}.note{background:#fffaf0;border-left:4px solid var(--gold);border-radius:9px;padding:11px 14px;margin-bottom:18px;font-size:15px}
-h2{font:700 27px Georgia,serif;margin:26px 0 13px}.group{font:700 18px Arial;color:#34675c;margin:22px 0 10px;padding-bottom:6px;border-bottom:2px solid #d8e4dc}
+.back{display:inline-block;margin-bottom:8px;color:#1e444e;font-weight:700;text-decoration:none}.back:hover,.back:focus{text-decoration:underline}.note{background:#fffaf0;border-left:4px solid var(--gold);border-radius:9px;padding:11px 14px;margin-bottom:18px;font-size:15px}
+h2{font:700 27px Georgia,serif;margin:26px 0 13px}.group{font:700 18px Arial;color:#3b5860;margin:22px 0 10px;padding-bottom:6px;border-bottom:2px solid #d9e2e3}
 .card{background:var(--card-bg,#fff);border:1px solid var(--card-line,var(--line));border-left:5px solid var(--card-accent,var(--gold));border-radius:15px;padding:16px;margin:0 0 11px;box-shadow:0 3px 12px #124f3510}
-.g0{--card-bg:#f0f7f3;--card-line:#d4e8de;--card-accent:#69a78b}.g1{--card-bg:#f2f5fa;--card-line:#dce5f0;--card-accent:#86a6ca}.g2{--card-bg:#fff8ed;--card-line:#f0e0c5;--card-accent:#cfa964}.g3{--card-bg:#faf2f6;--card-line:#eddae4;--card-accent:#bb89a5}.g4{--card-bg:#f1f8f8;--card-line:#d4e8e7;--card-accent:#78ada9}
-.card-head{display:flex;align-items:center;gap:12px;margin-bottom:6px}.letters{font:700 28px/1.2 'Times New Roman',serif;direction:rtl;color:#104c3e}.letters.mixed{direction:ltr;font-size:21px}.letter-note{margin:0 0 8px 36px;font-size:14px;color:#42675b}.badge{background:#e6f2eb;border-radius:30px;color:#286954;padding:4px 9px;font:700 13px Arial}
-.term{font-weight:700;margin:0 0 8px}.detail{margin:0;color:#294c42}.meta{font-size:15px;line-height:1.4;font-weight:800;color:#84263d;margin:0 0 8px;text-transform:uppercase;letter-spacing:.025em}
+.g0{--card-bg:#f1f6f6;--card-line:#d7e4e5;--card-accent:#729a9e}.g1{--card-bg:#f2f5fa;--card-line:#dce5f0;--card-accent:#86a6ca}.g2{--card-bg:#fff8ed;--card-line:#f0e0c5;--card-accent:#cfa964}.g3{--card-bg:#faf2f6;--card-line:#eddae4;--card-accent:#bb89a5}.g4{--card-bg:#f1f8f8;--card-line:#d7e4e5;--card-accent:#7fa2a6}
+.card-head{display:flex;align-items:center;gap:12px;margin-bottom:6px}.letters{font:700 28px/1.2 'Times New Roman',serif;direction:rtl;color:#183b44}.letters.mixed{direction:ltr;font-size:21px}.letter-note{margin:0 0 8px 36px;font-size:14px;color:#475c62}.badge{background:#e8f0f0;border-radius:30px;color:#315660;padding:4px 9px;font:700 13px Arial}
+.term{font-weight:700;margin:0 0 8px}.detail{margin:0;color:#2e4247}.meta{font-size:15px;line-height:1.4;font-weight:800;color:#84263d;margin:0 0 8px;text-transform:uppercase;letter-spacing:.025em}
 @media(max-width:600px){.card{padding:15px}.letters{font-size:31px}}
 
 [hidden]{display:none!important}
 .view-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:3px 0 18px}
 .view-tabs button{min-height:54px;padding:9px 5px;line-height:1.15;font-size:15px}
-.view-tabs button[aria-selected=true]{background:#e5c97d;border-color:#a98936;color:#173d33}
-.overview-card,.strength-card{border-radius:17px;padding:17px;margin:0 0 14px;border:1px solid #d9e3dc;box-shadow:0 3px 12px #124f3510;background:var(--card-bg,#fff);border-left:6px solid var(--card-accent,#b79a4c)}
-.overview-card .arabic-name{display:block;font:700 clamp(32px,8vw,45px)/1.35 'Times New Roman',serif;direction:rtl;text-align:right;color:#143c32}
+.view-tabs button[aria-selected=true]{background:#e5c97d;border-color:#a98936;color:#1c3238}
+.overview-card,.strength-card{border-radius:17px;padding:17px;margin:0 0 14px;border:1px solid #d9e2e3;box-shadow:0 3px 12px #124f3510;background:var(--card-bg,#fff);border-left:6px solid var(--card-accent,#b79a4c)}
+.overview-card .arabic-name{display:block;font:700 clamp(32px,8vw,45px)/1.35 'Times New Roman',serif;direction:rtl;text-align:right;color:#1a3036}
 .overview-card .group-translit{display:block;font-size:17px;font-weight:700;color:#6c414b;margin-top:-3px}
 .overview-card .arabic-letters{font:700 clamp(34px,9vw,48px)/1.3 'Times New Roman',serif;direction:rtl;text-align:center;padding:10px 6px;margin:10px 0;background:#ffffffb8;border-radius:12px}
 .card-caption{font-size:14px;font-weight:700;color:#7a3a4a;text-transform:uppercase;letter-spacing:.035em;margin:0}
-.card-line{font-size:16px;margin:6px 0;color:#294c42}
-.card-line strong{color:#153f34}
-.group-note{font-size:14px;margin:0 0 9px;color:#4d625d}
+.card-line{font-size:16px;margin:6px 0;color:#2e4247}
+.card-line strong{color:#1b3339}
+.group-note{font-size:14px;margin:0 0 9px;color:#4a5f65}
 .mini-links{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
-.mini-links a,.letter-chip{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;color:#164d40;border:1px solid #b8cec1;background:#fff;border-radius:9px;padding:7px 11px;font-weight:700}
+.mini-links a,.letter-chip{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;color:#1e3d45;border:1px solid #bacacc;background:#fff;border-radius:9px;padding:7px 11px;font-weight:700}
 .mini-links a:focus,.mini-links a:hover,.letter-chip:focus,.letter-chip:hover{outline:2px solid #a8893b;outline-offset:2px}
 .mini-links .ar{font:700 25px/1 'Times New Roman',serif;margin-left:6px}
-.nasal-card{border-radius:15px;background:#f0f8f8;border:1px solid #d4e8e7;border-left:6px solid #78ada9;padding:16px;margin-top:10px}
+.nasal-card{border-radius:15px;background:#f0f8f8;border:1px solid #d7e4e5;border-left:6px solid #7fa2a6;padding:16px;margin-top:10px}
 .strength-card{--card-bg:#fff;--card-accent:#a8a8a8}
 .strength-card.s-top{--card-bg:#fff0e2;--card-accent:#d78738}
 .strength-card.s-strong{--card-bg:#eff4fa;--card-accent:#86a6ca}
@@ -43,13 +43,13 @@ h2{font:700 27px Georgia,serif;margin:26px 0 13px}.group{font:700 18px Arial;col
 .strength-card.s-weak{--card-bg:#f7f7f5;--card-accent:#a8ada9}
 .strength-card.s-low{--card-bg:#fffce5;--card-accent:#d7bf4b}
 .strength-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:10px}
-.strength-head h3{font:700 25px Georgia,serif;margin:0;color:#163e33}
+.strength-head h3{font:700 25px Georgia,serif;margin:0;color:#1c3238}
 .strength-head .arabic-grade{font:700 25px 'Times New Roman',serif;direction:rtl}
 .letter-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(70px,1fr));gap:8px}
 .letter-chip{flex-direction:column;min-height:73px;padding:5px;line-height:1.2}
 .letter-chip .glyph{font:700 37px/1.1 'Times New Roman',serif;direction:rtl}
-.letter-chip small{font:13px Arial;color:#536d62}
-.source-note{font-size:14px;color:#596c64;margin-top:18px}
+.letter-chip small{font:13px Arial;color:#52686e}
+.source-note{font-size:14px;color:#546b71;margin-top:18px}
 @media(max-width:420px){.view-tabs button{font-size:14px}.overview-card,.strength-card{padding:14px}.letter-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 
 </style>
