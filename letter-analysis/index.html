@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Системный анализ буквы · Аль-Вакт</title>
+  <meta name="description" content="Тренажёр по махраджу и парным и непарным свойствам 29 арабских букв. Русский и татарский языки.">
+  <link rel="canonical" href="https://sajidaturseb.github.io/quran-alifba-method/letter-analysis/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Системный анализ буквы · Аль-Вакт">
+  <meta property="og:description" content="Тренажёр по махраджу и свойствам 29 арабских букв. Русский и татарский языки.">
+  <meta property="og:url" content="https://sajidaturseb.github.io/quran-alifba-method/letter-analysis/">
+  <meta property="og:image" content="https://sajidaturseb.github.io/quran-alifba-method/letter-analysis/social-cover.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://sajidaturseb.github.io/quran-alifba-method/letter-analysis/social-cover.png">
+  <link rel="stylesheet" href="style-lilac-v2.css">
+  <link rel="stylesheet" href="theme-vivid-common.css">
+  <link rel="stylesheet" href="theme-plum-gold.css">
+</head>
+<body>
+<div class="shell">
+  <header class="topbar">
+    <div class="brand">АЛЬ-ВАКТ <span class="ru">· УЧЕБНЫЙ ТРЕНАЖЁР</span><span class="tt">· УКУ ТРЕНАЖЁРЫ</span></div>
+    <div class="language" role="group" aria-label="Язык / Тел">
+      <button type="button" data-lang="ru">Русский</button>
+      <button type="button" data-lang="tt">Татарча</button>
+    </div>
+  </header>
+
+  <section class="cover">
+    <div class="cover-copy">
+      <div class="eyebrow ru">ТӘҖВИД 1 · ЭЛЕКТРОННОЕ ПОСОБИЕ</div>
+      <div class="eyebrow tt">ТӘҖВИД 1 · ЭЛЕКТРОН ЯРДӘМЛЕК</div>
+      <h1 class="ru">Системный <em>анализ буквы</em></h1>
+      <h1 class="tt">Хәрефне <em>системалы анализлау</em></h1>
+      <p class="ru">Выберите букву, отметьте её парные и непарные свойства, определите группу махраджа. Проверьте ответы и попробуйте ещё раз.</p>
+      <p class="tt">Хәрефне сайлагыз, аның парлы һәм парсыз сыйфатларын, мәхраҗ төркемен билгеләгез. Җавапны тикшереп, яңадан эшләп карагыз.</p>
+      <div class="cover-meta"><span class="ru">29 букв</span><span class="tt">29 хәреф</span><span class="ru">Русский · Татарча</span><span class="tt">Русча · Татарча</span></div>
+    </div>
+    <div class="cover-art" aria-hidden="true"><div class="ring ring-one"></div><div class="ring ring-two"></div><div class="ring ring-three"></div><span>ب</span></div>
+  </section>
+
+  <section class="alphabet-section" aria-labelledby="alphabet-title">
+    <div class="section-top"><div><div class="eyebrow ru">НАВИГАЦИЯ</div><div class="eyebrow tt">САЙЛАУ</div><h2 class="ru" id="alphabet-title">Выберите букву</h2><h2 class="tt">Хәрефне сайлагыз</h2></div><div class="count" id="progress"></div></div>
+    <nav class="alphabet" id="alphabet" aria-label="Алфавит / Әлифба"></nav>
+  </section>
+
+  <main class="practice" id="practice">
+    <div class="letter-intro">
+      <div><div class="eyebrow ru">ТЕКУЩАЯ БУКВА</div><div class="eyebrow tt">ХӘЗЕРГЕ ХӘРЕФ</div><h2 id="letter-name"></h2><p class="ru">Сначала выберите ответы. После проверки можно убрать подсказку и пройти эту же букву заново.</p><p class="tt">Башта җавапларны сайлагыз. Тикшергәннән соң җавапларны яшереп, шул ук хәрефне яңадан эшләп була.</p></div>
+      <div class="letter-display" id="letter-display" lang="ar"></div>
+    </div>
+    <p class="reflection ru">Каждая буква неповторима: сочетание её махраджа и свойств придаёт ей особое звучание. Изучая эти тонкости, мы учимся бережно читать Коран и с благодарностью размышляем о мудрости Аллаха Субхану ва Тааля.</p>
+    <p class="reflection tt">Һәр хәреф үзенчәлекле: мәхраҗе белән сыйфатларының бергәлеге аңа үзенә хас яңгыраш бирә. Бу нечкәлекләрне өйрәнеп, Коръәнне игътибар белән укырга өйрәнәбез һәм Аллаһ Сөбханәһү вә Тәгаләнең хикмәте турында шөкер белән уйланабыз.</p>
+    <div class="task-grid">
+      <section class="panel paired">
+        <div class="panel-heading"><span class="step">01</span><div><h3 class="ru">Парные свойства</h3><h3 class="tt">Парлы сыйфатлар</h3><p class="ru">В каждой строке выберите один вариант.</p><p class="tt">Һәр рәттә бер җавап сайлагыз.</p></div></div>
+        <div id="pair-rows"></div>
+      </section>
+      <div class="stack">
+        <section class="panel">
+          <div class="panel-heading"><span class="step">02</span><div><h3 class="ru">Непарные свойства</h3><h3 class="tt">Парсыз сыйфатлар</h3><p class="ru">Выберите все подходящие варианты.</p><p class="tt">Туры килгәннәрнең барысын да сайлагыз.</p></div></div>
+          <div class="choices" id="single-choices"></div>
+          <div class="answer-box" id="single-answer" aria-live="polite"></div>
+        </section>
+        <section class="panel">
+          <div class="panel-heading"><span class="step">03</span><div><h3 class="ru">Махрадж</h3><h3 class="tt">Мәхраҗ</h3><p class="ru">Выберите группу по месту произношения.</p><p class="tt">Әйтелеш урыны буенча төркемне сайлагыз.</p></div></div>
+          <div class="choices" id="group-choices"></div>
+          <div class="answer-box" id="makhraj-answer" aria-live="polite"></div>
+        </section>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button id="prev" class="quiet" type="button"></button>
+      <button id="check" class="main-button" type="button"></button>
+      <button id="reset" class="quiet" type="button"></button>
+      <button id="next" class="quiet" type="button"></button>
+    </div>
+    <p class="result" id="result" role="status" aria-live="polite"></p>
+  </main>
+  <footer><span class="ru">Аль-Вакт · Системный анализ буквы</span><span class="tt">Аль-Вакт · Хәрефне системалы анализлау</span></footer>
+</div>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
+
