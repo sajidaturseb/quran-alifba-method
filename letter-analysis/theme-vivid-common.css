@@ -1,0 +1,4 @@
+.choice{font-size:19px;min-height:50px}
+.letter-intro p,.answer-box,.result{font-size:18px}
+.actions button{font-size:18px;min-height:52px}
+.choice:focus-visible,.alphabet button:focus-visible,.actions button:focus-visible,.language button:focus-visible{outline:3px solid #f4a54d;outline-offset:3px}
