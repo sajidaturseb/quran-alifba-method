@@ -66,9 +66,32 @@
     .choice[data-result="wrong"],.choice[data-result="wrong"]:hover,.choice[data-result="wrong"]:focus-visible{border-color:#c5444e;background:#fde4e4;color:#a52c3b}
     .choice[data-result="wrong"]:after{content:"×"}
     .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+    @font-face{font-family:TatarSans;src:url('letter-analysis/noto-sans-tatar.ttf') format('truetype');font-display:swap}
+    @font-face{font-family:Naskh;src:url('letter-analysis/NotoNaskhArabic.ttf') format('truetype');font-display:swap}
+    .formula-toggle{min-height:48px;padding:10px 19px;border:2px solid #dfb4ca;border-radius:13px;background:#f8e6ef;color:#824765;font-size:17px;font-weight:800;cursor:pointer}
+    .formula-toggle:hover,.formula-toggle:focus-visible{background:#f3d9e7;outline:2px solid #0d6170;outline-offset:2px}
+    .formula-guide{font-family:TatarSans,Arial,sans-serif;background:#fffafd;border:2px solid #d49ab9;border-radius:23px;padding:25px 27px;margin:0 0 18px;box-shadow:0 10px 28px #8b2f6d24}
+    .formula-guide[hidden]{display:none}
+    .exercise[hidden],.switch-group[hidden]{display:none}
+    .formula-guide .formula-kicker{font-size:16px;font-weight:900;letter-spacing:.08em;color:#9b3469;text-transform:uppercase}
+    .formula-guide h2{font-family:TatarSans,Arial,sans-serif;font-size:clamp(29px,4vw,39px);line-height:1.2;color:#0d4f5c;margin:7px 0 9px}
+    .formula-lead{font-size:19px;line-height:1.55;color:#345a5d;margin:0 0 20px}
+    .formula-list{display:grid;grid-template-columns:1fr;gap:15px;max-width:780px;margin:0 auto}
+    .formula-card{background:#f1faf8;border:1px solid #bcd9d6;border-radius:18px;padding:19px;min-width:0}
+    .formula-card:nth-child(3n+2){background:#f5f0ff;border-color:#d6c5ed}
+    .formula-card:nth-child(3n){background:#fff0f8;border-color:#e9bdd3}
+    .formula-card h3{font-size:23px;line-height:1.25;color:#154e58;margin:0 0 8px}
+    .formula-card p{font-size:18px;line-height:1.5;margin:8px 0;color:#324d50}
+    .formula-phrase{font-family:Naskh,'Traditional Arabic',serif;font-size:clamp(34px,4vw,47px);line-height:1.6;color:#124c57;background:#fff;border:1px solid #d5e0dc;border-radius:13px;text-align:center;padding:7px 10px;margin:12px 0 7px;direction:rtl}
+    .formula-letters{font-family:Naskh,'Traditional Arabic',serif;font-size:32px;line-height:1.6;color:#96305f;direction:rtl;text-align:center;word-spacing:.27em}
+    .formula-subhead{font-size:17px;font-weight:900;color:#6b5383;margin:13px 0 3px}
+    .formula-close{display:block;min-height:48px;border:2px solid #96305f;border-radius:11px;padding:9px 18px;background:#fff0f8;color:#84305e;font-size:17px;font-weight:800;cursor:pointer;margin:20px auto 0}
+    .formula-close:hover,.formula-close:focus-visible{background:#f8d7e9;outline:2px solid #0d6170;outline-offset:2px}
+    html[lang="tt"] .formula-ru,html[lang="ru"] .formula-tt{display:none}
     @media(max-width:600px){
       .page{padding:8px 8px 28px}.hero{padding:22px 18px;border-radius:20px}
       .switches{gap:9px;margin:14px 0}.switch-group{width:100%;display:grid;grid-template-columns:1fr 1fr}.switch-group button{padding:10px 5px;font-size:16px}
+      .formula-toggle{width:100%;font-size:17px}.formula-guide{padding:19px 15px}.formula-list{grid-template-columns:1fr}.formula-card{padding:17px}.formula-card h3{font-size:22px}.formula-lead{font-size:18px}
       .exercise{border-radius:18px}.exercise-top{padding:18px 16px}.instruction{font-size:16px}
       .nav-top,.nav-bottom{padding:13px 10px}.nav button{padding:8px 9px;font-size:14px}.page-count{font-size:15px}
       .matrix{padding:0 6px 12px}.matrix-head,.matrix-row{grid-template-columns:minmax(120px,1.05fr) repeat(var(--choices),minmax(0,1fr))}
@@ -82,9 +105,67 @@
 <main class="page">
   <header class="hero"><div class="eyebrow" id="eyebrow"></div><h1 id="title"></h1></header>
   <div class="switches">
-    <div class="switch-group" role="group" aria-label="Раздел"><button type="button" id="paired" aria-pressed="true"></button><button type="button" id="unpaired" aria-pressed="false"></button></div>
+    <div class="switch-group" id="exerciseModes" role="group" aria-label="Раздел"><button type="button" id="paired" aria-pressed="true"></button><button type="button" id="unpaired" aria-pressed="false"></button></div>
     <div class="switch-group" role="group" aria-label="Тел / Язык"><button type="button" id="tt" aria-pressed="true">Татарча</button><button type="button" id="ru" aria-pressed="false">Русский</button></div>
+    <button type="button" class="formula-toggle" id="formulaToggle" aria-controls="formulaGuide" aria-expanded="false"></button>
   </div>
+  <section class="formula-guide" id="formulaGuide" hidden aria-labelledby="formulaTitle">
+    <div class="formula-kicker"><span class="formula-ru">СНАЧАЛА ЗАПОМИНАЕМ</span><span class="formula-tt">БАШТА ИСТӘ КАЛДЫРАБЫЗ</span></div>
+    <h2 id="formulaTitle"><span class="formula-ru">Формулы свойств букв</span><span class="formula-tt">Хәреф сыйфатларының формулалары</span></h2>
+    <p class="formula-lead formula-ru">Запомните буквы, собранные в формуле. Для парных свойств остальные буквы относятся к противоположной группе. В тройке «Шидда — Байния — Рахава» запомните две формулы; оставшиеся буквы относятся к Рахаве.</p>
+    <p class="formula-lead formula-tt">Формулада җыелган хәрефләрне истә калдырыгыз. Парлы сыйфатларда калган хәрефләр каршы төркемгә керә. «Шиддә — Бәйния — Рахава» өчлегендә ике формуланы истә калдырыгыз; калган хәрефләр Рахавага керә.</p>
+    <div class="formula-list">
+      <article class="formula-card">
+        <h3><span class="formula-ru">Хамс → Джахр</span><span class="formula-tt">Һәмс → Җәһр</span></h3>
+        <p class="formula-ru">Чтобы узнать буквы Хамса, запомните эту фразу. Все остальные буквы относятся к Джахру.</p>
+        <p class="formula-tt">Һәмс хәрефләрен белү өчен бу гыйбарәне истә калдырыгыз. Калган хәрефләр Җәһргә керә.</p>
+        <div class="formula-phrase" lang="ar">فَحَثَّهُ شَخْصٌ سَكَتَ</div>
+        <div class="formula-letters" lang="ar">ف ح ث ه ش خ ص س ك ت</div>
+        <p class="formula-tt">Татарча истә калдыру: «3 С, 3 Х, Шифа көтә».</p>
+      </article>
+      <article class="formula-card">
+        <h3><span class="formula-ru">Шидда · Байния · Рахава</span><span class="formula-tt">Шиддә · Бәйния · Рахава</span></h3>
+        <p class="formula-ru">Выучите две формулы. Буквы, не вошедшие ни в одну из них, относятся к Рахаве.</p>
+        <p class="formula-tt">Ике формуланы өйрәнегез. Икесенә дә кермәгән хәрефләр Рахавага карый.</p>
+        <div class="formula-subhead"><span class="formula-ru">Шидда · 8 букв</span><span class="formula-tt">Шиддә · 8 хәреф</span></div>
+        <div class="formula-phrase" lang="ar">أَجِدْ قَطٍ بَكَتْ</div>
+        <div class="formula-letters" lang="ar">أ ج د ق ط ب ك ت</div>
+        <div class="formula-subhead"><span class="formula-ru">Байния · 5 букв</span><span class="formula-tt">Бәйния · 5 хәреф</span></div>
+        <div class="formula-phrase" lang="ar">لِنْ عُمَرْ</div>
+        <div class="formula-letters" lang="ar">ل ن ع م ر</div>
+        <p class="formula-ru">Хамза ء в формуле написана на алифе: أ.</p>
+        <p class="formula-tt">Формулада хәмзә ء әлиф өстендә язылган: أ.</p>
+      </article>
+      <article class="formula-card">
+        <h3><span class="formula-ru">Истигаля → Истифаль</span><span class="formula-tt">Истигълә → Истифаль</span></h3>
+        <p class="formula-ru">В формуле семь букв Истигаля. Остальные относятся к Истифалю.</p>
+        <p class="formula-tt">Формулада Истигъләнең җиде хәрефе бар. Калганнары Истифальгә керә.</p>
+        <div class="formula-phrase" lang="ar">خُصَّ ضَغْطٍ قِظْ</div>
+        <div class="formula-letters" lang="ar">خ ص ض غ ط ق ظ</div>
+      </article>
+      <article class="formula-card">
+        <h3><span class="formula-ru">Итбак → Инфитах</span><span class="formula-tt">Итбак → Инфитәх</span></h3>
+        <p class="formula-ru">Здесь достаточно запомнить четыре буквы Итбака. Все остальные относятся к Инфитаху.</p>
+        <p class="formula-tt">Монда Итбакның дүрт хәрефен истә калдыру җитә. Калганнары Инфитәхкә керә.</p>
+        <div class="formula-letters" lang="ar">ص ض ط ظ</div>
+      </article>
+      <article class="formula-card">
+        <h3><span class="formula-ru">Изляк → Исмат</span><span class="formula-tt">Изләк → Исмәт</span></h3>
+        <p class="formula-ru">В формуле шесть букв Изляка. Все остальные относятся к Исмату.</p>
+        <p class="formula-tt">Формулада Изләкнең алты хәрефе бар. Калганнары Исмәткә керә.</p>
+        <div class="formula-phrase" lang="ar">فِرَّ مِنْ لُبٍّ</div>
+        <div class="formula-letters" lang="ar">ف ر م ن ل ب</div>
+      </article>
+      <article class="formula-card">
+        <h3><span class="formula-ru">Калькаля · непарное свойство</span><span class="formula-tt">Калькаля · парсыз сыйфат</span></h3>
+        <p class="formula-ru">В этой фразе собраны пять букв Калькаля.</p>
+        <p class="formula-tt">Бу гыйбарәдә Калькаляның биш хәрефе җыелган.</p>
+        <div class="formula-phrase" lang="ar">قُطْبُ جَدٍّ</div>
+        <div class="formula-letters" lang="ar">ق ط ب ج د</div>
+      </article>
+    </div>
+    <button type="button" class="formula-close" id="formulaClose"><span class="formula-ru">Закрыть формулы</span><span class="formula-tt">Формулаларны ябу</span></button>
+  </section>
   <section class="exercise" id="exercise" aria-labelledby="stepTitle">
     <div class="exercise-top"><span class="step-kicker" id="stepKicker"></span><h2 id="stepTitle"></h2><p class="instruction" id="instruction"></p></div>
     <p id="feedback" class="sr-only" aria-live="polite"></p>
@@ -140,6 +221,7 @@
     el('eyebrow').textContent=c.eyebrow;el('title').textContent=c.title;
     for(const mode of ['paired','unpaired']){el(mode).textContent=c[mode];el(mode).setAttribute('aria-pressed',String(state.mode===mode))}
     for(const lang of ['tt','ru'])el(lang).setAttribute('aria-pressed',String(state.lang===lang));
+    el('formulaToggle').textContent=state.lang==='tt'?(el('formulaGuide').hidden?'Формулалар':'Формулаларны ябу'):(el('formulaGuide').hidden?'Формулы свойств':'Скрыть формулы');
     el('stepKicker').textContent=c.step+' '+c.count(i+1,steps.length);
     el('stepTitle').textContent=names.join(' — ');
     el('instruction').textContent=state.mode==='paired'?c.instructionPair:step.id==='lin'?c.instructionLin:c.instructionSingle;
@@ -183,6 +265,17 @@
   }
   for(const mode of ['paired','unpaired'])el(mode).addEventListener('click',()=>{state.mode=mode;draw();el('exercise').scrollIntoView({block:'start'})});
   for(const lang of ['tt','ru'])el(lang).addEventListener('click',()=>{state.lang=lang;draw()});
+  function showFormulas(open){
+    el('formulaGuide').hidden=!open;
+    el('exercise').hidden=open;
+    el('exerciseModes').hidden=open;
+    el('formulaToggle').setAttribute('aria-expanded',String(open));
+    draw();
+    if(open)el('formulaGuide').scrollIntoView({block:'start',behavior:'smooth'});
+    else{el('formulaToggle').focus();el('formulaToggle').scrollIntoView({block:'center',behavior:'smooth'});}
+  }
+  el('formulaToggle').addEventListener('click',()=>showFormulas(el('formulaGuide').hidden));
+  el('formulaClose').addEventListener('click',()=>showFormulas(false));
   document.querySelectorAll('.prev').forEach(b=>b.addEventListener('click',()=>{if(state.index[state.mode]>0){state.index[state.mode]--;draw();el('exercise').scrollIntoView({block:'start'})}}));
   document.querySelectorAll('.next').forEach(b=>b.addEventListener('click',()=>{const max=(state.mode==='paired'?paired:unpaired).length-1;if(state.index[state.mode]<max){state.index[state.mode]++;draw();el('exercise').scrollIntoView({block:'start'})}}));
   draw();
