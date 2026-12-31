@@ -1,0 +1,95 @@
+.daily-body { --daily-deep:#6c3152; --daily-mid:#ba625d; --daily-soft:#fff1e9; --daily-line:#eacbc1; --daily-accent:#ac4c46; background:#fffaf6; }
+.daily-body.evening { --daily-deep:#30274f; --daily-mid:#674275; --daily-soft:#f5eef9; --daily-line:#d8c8e3; --daily-accent:#6c4382; background:#fcf9fe; }
+.daily-body [hidden] { display:none !important; }
+.daily-body .topline { background:linear-gradient(90deg,var(--daily-deep),var(--daily-mid),#dbaf7a); }
+.daily-header { display:flex; align-items:center; justify-content:space-between; gap:20px; padding-block:19px; }
+.daily-back { text-decoration:none; color:var(--daily-deep); font-size:18px; font-weight:800; }
+.daily-tools { display:flex; align-items:center; gap:5px; }
+.daily-tools button { min-height:45px; padding:8px 13px; border:1px solid var(--daily-line); background:#fff; color:var(--daily-deep); cursor:pointer; font-size:16px; font-weight:800; }
+.daily-tools button:first-child { border-radius:12px 0 0 12px; }
+.daily-tools button:nth-child(2) { border-radius:0 12px 12px 0; }
+.daily-tools button[aria-pressed="true"] { background:var(--daily-deep); color:white; }
+.daily-tools #daily-font { margin-left:6px; border-radius:12px; }
+.daily-main { max-width:860px; padding-bottom:90px; }
+.daily-cover { margin:20px auto 28px; width:min(440px,100%); padding:7px; border:2px solid #dcb987; border-radius:19px; background:white; box-shadow:0 24px 48px rgba(58,30,58,.19); }
+.daily-cover img { display:block; width:100%; height:auto; border-radius:10px; }
+.daily-title { padding:33px clamp(23px,6vw,48px) 40px; border-radius:25px; background:radial-gradient(circle at 85% 12%,var(--daily-mid),var(--daily-deep) 65%); color:#fff9ef; box-shadow:0 20px 45px rgba(64,31,64,.18); }
+.daily-kicker { margin:0 0 5px !important; color:#f8cfaa; font-size:16px !important; font-weight:900; letter-spacing:.14em; }
+.daily-title h1 { margin:0 0 15px; font-size:clamp(42px,8vw,72px); line-height:1.13; }
+.daily-title>p:last-child { margin:0; max-width:720px; font-size:22px; line-height:1.6; }
+.daily-nav { display:flex; flex-wrap:wrap; gap:10px; margin:21px 0 38px; }
+.daily-nav a { display:inline-block; padding:11px 16px; border:1px solid var(--daily-line); border-radius:999px; background:#fff; color:var(--daily-deep); font-size:17px; font-weight:800; text-decoration:none; }
+.daily-figure { margin:35px 0 44px; overflow:hidden; border:1px solid var(--daily-line); border-radius:23px; background:var(--daily-soft); box-shadow:0 16px 38px rgba(58,30,58,.11); }
+.daily-figure img { display:block; width:100%; height:auto; aspect-ratio:16/9; object-fit:cover; }
+.daily-figure figcaption { padding:17px 24px 21px; border-top:3px solid #d8a56f; color:var(--daily-deep); font-size:20px; font-weight:700; line-height:1.5; }
+.daily-section-label { margin:0; color:var(--daily-accent); font-size:16px; font-weight:900; letter-spacing:.14em; }
+.daily-reading h2 { margin:9px 0 9px; color:var(--daily-deep); font-size:clamp(34px,5vw,47px); line-height:1.18; }
+.daily-reading-intro { margin:0 0 30px; color:#526460; font-size:21px; line-height:1.55; }
+.bedtime-section { margin:42px 0 70px; padding:32px clamp(18px,4vw,36px) 36px; border:1px solid var(--daily-line); border-radius:26px; background:linear-gradient(145deg,#fff,var(--daily-soft)); }
+.bedtime-section h2 { margin:9px 0 12px; color:var(--daily-deep); font-size:clamp(32px,5vw,45px); line-height:1.2; }
+.bedtime-intro,.bedtime-next { margin:0 0 22px; color:#425552; font-size:21px; line-height:1.55; }
+.bedtime-text { margin:10px 0; border:1px solid var(--daily-line); border-radius:17px; background:#fff; overflow:hidden; }
+.bedtime-text summary { display:flex; align-items:center; gap:13px; padding:17px 18px; cursor:pointer; color:var(--daily-deep); font-size:20px; font-weight:800; list-style:none; }
+.bedtime-text summary::-webkit-details-marker { display:none; }
+.bedtime-text summary>span:nth-child(2) { flex:1; }
+.bedtime-text summary small { display:block; margin-top:3px; color:var(--daily-accent); font-size:16px; }
+.bedtime-text[open] summary { border-bottom:1px solid var(--daily-line); background:var(--daily-soft); }
+.bedtime-number { flex:none; display:grid; place-items:center; width:39px; height:39px; border-radius:50%; background:var(--daily-soft); color:var(--daily-accent); font-size:16px; }
+.bedtime-content { padding:9px clamp(17px,4vw,28px) 24px; }
+.bedtime-source,.bedtime-reference { color:var(--daily-accent); font-size:17px; font-weight:800; }
+.bedtime-verse { margin-top:19px; padding-top:14px; border-top:1px solid var(--daily-line); }
+.bedtime-verse:first-of-type { border:0; }
+.bedtime-arabic { margin:7px 0 13px; color:#263b38; font-family:'Noto Naskh Arabic','Traditional Arabic',serif; font-size:clamp(34px,5vw,45px); line-height:1.85; text-align:right; overflow-wrap:anywhere; }
+.bedtime-meaning { margin:0; color:#283c3a; font-size:21px; line-height:1.65; }
+.bedtime-tasbih { margin:25px 0 23px; padding:20px; border-radius:18px; background:#fff; }
+.bedtime-tasbih h3 { margin:0 0 12px; color:var(--daily-deep); font-size:25px; }
+.bedtime-tasbih-item { display:flex; align-items:center; justify-content:space-between; gap:18px; padding:12px 0; border-top:1px solid var(--daily-line); color:#283c3a; font-size:19px; }
+.bedtime-tasbih-item [lang="ar"] { color:var(--daily-deep); font-family:'Noto Naskh Arabic','Traditional Arabic',serif; font-size:31px; }
+.bedtime-next { margin-bottom:0; }
+.daily-card { margin:0 0 24px; overflow:hidden; border:1px solid var(--daily-line); border-top:7px solid var(--daily-mid); border-radius:24px; background:white; box-shadow:0 12px 30px rgba(58,30,58,.07); scroll-margin-top:30px; }
+.daily-card-head { display:flex; align-items:flex-start; gap:15px; padding:25px 28px 0; }
+.daily-index { display:grid; flex:none; place-items:center; width:45px; height:45px; border-radius:50%; background:var(--daily-soft); color:var(--daily-accent); font-size:17px; font-weight:900; }
+.daily-card h2 { margin:4px 0 0; color:var(--daily-deep); font-size:clamp(27px,4vw,36px); line-height:1.22; }
+.repeat-pill { display:inline-block; margin:16px 0 0 28px; padding:7px 14px; border-radius:999px; background:var(--daily-soft); color:var(--daily-deep); font-size:17px; font-weight:800; }
+.daily-note { margin:14px 28px 0; padding:13px 17px; border-left:4px solid var(--daily-mid); background:var(--daily-soft); font-size:18px; }
+.daily-arabic { margin:0; padding:25px 30px 28px; font-family:'Noto Naskh Arabic','Traditional Arabic',serif; font-size:clamp(38px,5.5vw,50px); line-height:1.9; color:#263b38; text-align:right; overflow-wrap:anywhere; }
+.daily-meaning { padding:23px 29px 26px; border-top:1px solid var(--daily-line); background:var(--daily-soft); }
+.daily-meaning strong { display:block; margin-bottom:8px; color:var(--daily-accent); font-size:17px; letter-spacing:.05em; }
+.daily-meaning p { margin:0; color:#283c3a; font-size:22px; line-height:1.65; }
+.daily-source { margin:0; padding:15px 29px 19px; color:#53605e; font-size:17px; line-height:1.5; }
+.daily-original { margin-top:75px; padding-top:35px; border-top:2px solid var(--daily-line); }
+.daily-original h2 { margin:0 0 12px; color:var(--daily-deep); font-size:clamp(31px,4vw,43px); line-height:1.2; }
+.daily-original>p { margin:0 0 23px; font-size:20px; }
+.daily-original details { overflow:hidden; border:1px solid var(--daily-line); border-radius:17px; background:white; }
+.daily-original summary { padding:17px 22px; cursor:pointer; color:var(--daily-deep); font-size:19px; font-weight:800; }
+.daily-original details[open] summary { border-bottom:1px solid var(--daily-line); background:var(--daily-soft); }
+.daily-scans { display:grid; gap:28px; padding:24px; }
+.daily-scans figure { margin:0 auto; max-width:680px; }
+.daily-scans img { display:block; width:100%; height:auto; }
+.daily-scans figcaption { margin-top:6px; color:#586b67; text-align:center; font-size:17px; }
+.daily-end { margin-top:60px; padding-top:28px; border-top:1px solid var(--daily-line); text-align:center; }
+.daily-end>span { color:var(--daily-accent); font-size:35px; }
+.daily-end p { margin:4px 0 14px; font-size:21px; }
+.daily-end a { color:var(--daily-deep); font-size:18px; font-weight:900; }
+.daily-large .daily-title>p:last-child,.daily-large .daily-meaning p { font-size:25px; }
+.daily-large .daily-arabic { font-size:clamp(44px,6vw,58px); }
+@media(max-width:640px) {
+  .daily-header { align-items:flex-start; flex-direction:column; gap:12px; }
+  .daily-back { font-size:17px; }
+  .daily-tools { width:100%; justify-content:flex-start; }
+  .daily-title { padding:28px 24px 33px; }
+  .daily-title>p:last-child { font-size:20px; }
+  .daily-card-head { padding:20px 18px 0; gap:11px; }
+  .daily-index { width:40px; height:40px; }
+  .daily-arabic { padding:23px 20px 24px; font-size:39px; line-height:1.85; }
+  .daily-meaning { padding:20px; }
+  .daily-meaning p { font-size:21px; }
+  .daily-source { padding:14px 20px 19px; font-size:16px; }
+  .daily-figure figcaption { padding:15px 18px 18px; font-size:18px; }
+  .daily-scans { padding:12px; }
+  .bedtime-section { padding:25px 16px; }
+  .bedtime-text summary { font-size:18px; }
+  .bedtime-arabic { font-size:37px; }
+  .bedtime-meaning { font-size:20px; }
+  .bedtime-tasbih-item { flex-direction:column; align-items:flex-start; gap:0; }
+}
